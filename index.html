@@ -354,8 +354,9 @@ function tideScore(frac, pref) {
   return (frac >= 0.22 && frac <= 0.8) ? 1 : 0.55;
 }
 
+/* « Flat » n'est pas un mauvais score : c'est l'absence de vague (< 30 cm au bord, capVerdict).
+   Un score bas avec de la taille (tempête, vent de mer) donne « Nul », jamais « Flat ». */
 function verdictFromScore(score) {
-  if (score < 16) return 0;
   if (score < 32) return 1;
   if (score < 50) return 2;
   if (score < 68) return 3;

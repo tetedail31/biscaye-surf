@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
   VERDICTS, LEVELS, SPOTS, angDiff, windowScore, sizeScore, periodScore, windScore, tideScore,
-  verdictFromScore, evalConditions, forYou, bestWindow, card, wmo, tideModel, n1,
+  verdictFromScore, capVerdict, evalConditions, forYou, bestWindow, card, wmo, tideModel, n1,
 } from '../pure.mjs';
 
 const byId = id => SPOTS.find(s => s.id === id);
@@ -58,7 +58,8 @@ test('marée : toutes marées = 1, mi-marée favorisée', () => {
 });
 
 test('verdicts : bornes et libellés', () => {
-  assert.equal(VERDICTS[verdictFromScore(5)].l, 'Flat');
+  assert.equal(VERDICTS[verdictFromScore(5)].l, 'Nul', 'score bas avec de la taille = Nul, pas Flat');
+  assert.equal(VERDICTS[capVerdict(verdictFromScore(80), 0.2)].l, 'Flat', 'Flat = moins de 30 cm au bord');
   assert.equal(VERDICTS[verdictFromScore(25)].l, 'Nul');
   assert.equal(VERDICTS[verdictFromScore(40)].l, 'Moyen');
   assert.equal(VERDICTS[verdictFromScore(60)].l, 'Bon');
@@ -80,10 +81,16 @@ test('le même spot avec 30 km/h de vent de mer retombe à Moyen ou moins', () =
   assert.ok(ev.v <= 2, 'verdict ' + VERDICTS[ev.v].l + ' score ' + ev.score);
 });
 
-test('houle de sud (200°) = Flat sur la côte landaise', () => {
+test('houle de sud (200°) : hors fenêtre, Nul (pas Flat, la mer n\'est pas plate)', () => {
   const sp = byId('les-bourdaines');
   const ev = evalConditions(sp, { waveH: 2, swH: 2, swP: 12, swD: 200, wind: 8, windDir: 90, gust: 12, tideFrac: 0.5 });
-  assert.equal(ev.v, 0);
+  assert.equal(VERDICTS[ev.v].l, 'Nul');
+});
+
+test('tempête : grosse mer ventée = Nul, jamais Flat', () => {
+  const sp = byId('moliets');
+  const ev = evalConditions(sp, { waveH: 4.1, swH: 4.1, swP: 10, swD: 300, wind: 39, windDir: 300, gust: 67, tideFrac: 0.5 });
+  assert.equal(VERDICTS[ev.v].l, 'Nul', 'verdict ' + VERDICTS[ev.v].l + ' score ' + ev.score);
 });
 
 test('petite et propre : jamais Epic sous 1,3 m au bord', () => {

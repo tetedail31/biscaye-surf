@@ -19,7 +19,8 @@ Barrel n'est repris.
 
 ## Modèle de verdict
 
-Six seuils : Flat < 16, Nul < 32, Moyen < 50, Bon < 68, Très bon < 86, Epic ≥ 86 (score 0–100).
+Six niveaux : Flat (moins de 30 cm au bord), Nul < 32, Moyen < 50, Bon < 68, Très bon < 86, Epic ≥ 86
+(score 0–100). « Flat » veut dire mer plate, jamais tempête : une grosse mer ventée tombe en « Nul ».
 
 Score = 100 × (taille^0,30 × direction^0,60 × période^0,35)^1,8 × vent × marée, avec
 
