@@ -2,4 +2,5 @@ app.mjs
 pure.mjs
 __pycache__/
 shot_*.png
+live_*.png
 dist/
