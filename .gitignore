@@ -1,0 +1,5 @@
+app.mjs
+pure.mjs
+__pycache__/
+shot_*.png
+dist/

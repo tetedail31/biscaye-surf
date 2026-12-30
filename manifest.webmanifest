@@ -1,0 +1,16 @@
+{
+  "name": "Biscaye — prévi surf côte basque & Landes",
+  "short_name": "Biscaye",
+  "description": "Prévisions de surf heure par heure sur la côte basque et la côte landaise : vagues, houle, vent, météo, marée.",
+  "lang": "fr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0a1220",
+  "theme_color": "#0a1220",
+  "icons": [
+    { "src": "./icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "./icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "./icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
